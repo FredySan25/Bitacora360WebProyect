@@ -1,13 +1,15 @@
 name: Keep Supabase awake
 
-# Supabase pauses a free-plan project after 7 days without activity, and a
-# paused project leaves the app unable to sign in. Twice a week this workflow
-# sends one query to the database of each project, so neither gets there. If a
+# Supabase pauses a free-plan project that shows low database activity over
+# 7 days, and a paused project leaves the app unable to sign in. Its guide asks
+# for a few requests to the database every day: two a week were not enough, so
+# this workflow sends one query to each project three times a day. If a
 # project does not answer, the run fails and GitHub emails the repository owner
 on:
   schedule:
-    # Mondays and Thursdays at 12:00 UTC: never more than 4 days apart
-    - cron: "0 12 * * 1,4"
+    # Every 8 hours, off the hour: GitHub delays and drops scheduled runs at
+    # busy times, so a missed run still leaves two that day
+    - cron: "17 */8 * * *"
   workflow_dispatch:
 
 jobs:

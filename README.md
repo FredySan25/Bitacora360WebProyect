@@ -4,6 +4,28 @@ App personal con tres módulos: hábitos y gym, finanzas personales y watchlist
 de películas, series y libros. Next.js (App Router) + TypeScript + Tailwind CSS, con
 Supabase (Postgres + Auth) como único backend.
 
+[![CI](https://github.com/FredySan25/Bitacora360WebProyect/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FredySan25/Bitacora360WebProyect/actions/workflows/ci.yml)
+[![Demo](https://img.shields.io/badge/demo-bitacora360.vercel.app-13293d)](https://bitacora360.vercel.app)
+
+**Demo**: <https://bitacora360.vercel.app> (pide crear una cuenta).
+
+![Pantalla Hoy de Bitácora360: los hábitos del día, el balance del mes y la rosa 360 con el año](docs/today.png)
+
+## Calidad
+
+La app se prueba desde fuera, con dos suites de Playwright y TypeScript que
+viven en sus propios repositorios. Las dos corren en CI y publican su reporte:
+
+| Suite | Qué prueba | Pruebas | Reporte |
+| ----- | ---------- | ------- | ------- |
+| [E2E](https://github.com/FredySan25/Bitacora360-Automation-testing) | La app por el navegador, como la usa una persona | 276 | [Allure](https://fredysan25.github.io/Bitacora360-Automation-testing/) |
+| [API](https://github.com/FredySan25/Bitacora360-API-testing) | Lo que Supabase acepta y rechaza: RLS, `check`, llaves foráneas y `grant` | 261 | [Allure](https://fredysan25.github.io/Bitacora360-API-testing/) |
+
+![La suite E2E entra por el navegador; la de API va directo a Supabase](docs/test-architecture.png)
+
+**Stack**: Next.js (App Router), React, TypeScript, Tailwind CSS, Supabase
+(Postgres, Auth y RLS), Vercel y GitHub Actions.
+
 ## Preparación
 
 ```bash

@@ -9,7 +9,7 @@ Supabase (Postgres + Auth) como único backend.
 
 **Demo**: <https://bitacora360.vercel.app> (pide crear una cuenta).
 
-![Pantalla de inicio de sesión de Bitácora360](docs/login.png)
+![Pantalla Hoy de Bitácora360: los hábitos del día, el balance del mes y la rosa 360 con el año](docs/today.png)
 
 ## Calidad
 
